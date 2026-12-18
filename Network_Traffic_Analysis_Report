@@ -1,0 +1,176 @@
+NETWORK TRAFFIC ANALYSIS REPORT
+================================
+
+1. INTRODUCTION
+
+Network traffic analysis is an important part of cybersecurity. It helps identify communication between devices, understand network protocols, and detect unusual network activities.
+
+This project uses Wireshark to capture and analyze network packets. The analysis focuses on three important protocols:
+
+- ARP (Address Resolution Protocol)
+- DNS (Domain Name System)
+- HTTP (Hypertext Transfer Protocol)
+
+The purpose is to understand how devices communicate over a network and examine the information available in captured packets.
+
+
+2. TOOLS AND TECHNOLOGIES USED
+
+Tool: Wireshark
+
+Protocols:
+- ARP
+- DNS
+- HTTP
+
+Wireshark is a network protocol analyzer that allows users to capture and inspect packets traveling through a network.
+
+
+3. ARP PACKET ANALYSIS
+
+ARP stands for Address Resolution Protocol. It is used to discover the MAC address associated with an IP address within a local network.
+
+Observations:
+
+- ARP requests and replies were identified.
+- The gateway IP address observed was 172.21.0.1.
+- The gateway MAC address was 58:61:63:fa:8c:6b.
+- Another device was identified with IP address 172.21.2.33.
+- Its MAC address was e8:c8:29:cd:8a:4d.
+
+Example ARP communication:
+
+Request:
+Who has 172.21.0.1? Tell 172.21.0.135.
+
+Reply:
+172.21.0.1 is at 58:61:63:fa:8c:6b.
+
+Result:
+
+The ARP packets demonstrate how devices discover the MAC addresses required for communication within a local network.
+
+
+4. DNS PACKET ANALYSIS
+
+DNS stands for Domain Name System. It translates human-readable domain names into IP addresses.
+
+The captured DNS traffic showed communication between the local device and Google DNS servers.
+
+Local IP address:
+172.21.0.135
+
+DNS servers observed:
+- 8.8.8.8
+- 8.8.4.4
+
+Domains identified:
+
+1. dns.google
+2. clients4.google.com
+3. www.msftconnecttest.com
+4. ctldl.windowsupdate.com
+
+Observations:
+
+- DNS queries were sent from the local device.
+- DNS responses were received from Google DNS servers.
+- A record queries were observed.
+- HTTPS DNS queries were also observed.
+- DNS responses contained resolved IP addresses and other DNS information.
+
+Result:
+
+DNS packet analysis helped identify the domains accessed by the device and understand the domain resolution process.
+
+
+5. HTTP PACKET ANALYSIS
+
+HTTP stands for Hypertext Transfer Protocol. It is used for communication between web clients and web servers.
+
+The captured traffic showed HTTP communication between the local device and external servers.
+
+Important observations:
+
+Source IP:
+172.21.0.135
+
+Destination IP:
+104.97.76.242
+
+Source Port:
+64756
+
+Destination Port:
+80
+
+HTTP Request:
+
+GET /connecttest.txt HTTP/1.1
+
+Host:
+www.msftconnecttest.com
+
+HTTP Response:
+
+HTTP/1.1 200 OK
+
+Content Type:
+text/plain
+
+Additional observations:
+
+- Windows Update-related HTTP requests were identified.
+- Requests for certificate-related files were observed.
+- The HTTP GET method was used to request resources from remote servers.
+- An HTTP 200 OK response indicated successful processing of the observed request.
+
+Result:
+
+HTTP packet analysis helped identify web requests, server responses, and communication details between the client and external servers.
+
+
+6. SECURITY OBSERVATIONS
+
+The captured packets provide information about normal network communication activities.
+
+The following activities were observed:
+
+- Local network address resolution through ARP.
+- DNS queries to Google DNS servers.
+- Communication with Microsoft connectivity testing services.
+- Windows Update-related HTTP requests.
+- Successful HTTP responses.
+
+No definite evidence of malicious activity can be established from the three screenshots alone.
+
+Further investigation using the complete packet capture would be required to identify suspicious connections, malicious domains, or potential security threats.
+
+
+7. CONCLUSION
+
+This project provided practical experience in network traffic analysis using Wireshark.
+
+The analysis covered three important network protocols: ARP, DNS, and HTTP.
+
+Through ARP analysis, IP-to-MAC address resolution was understood.
+
+Through DNS analysis, domain name resolution and DNS communication were examined.
+
+Through HTTP analysis, client requests and server responses were identified.
+
+Overall, the project demonstrates how Wireshark can be used for network monitoring, troubleshooting, and basic cybersecurity investigations.
+
+8. REFERENCES
+
+1. Wireshark Official Website:
+   https://www.wireshark.org/
+
+2. Wireshark Documentation:
+   https://www.wireshark.org/docs/
+
+3. RFC 826 - Address Resolution Protocol.
+
+4. RFC 1035 - Domain Names.
+
+5. RFC 9110 - HTTP Semantics.
